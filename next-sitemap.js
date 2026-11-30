@@ -1,6 +1,6 @@
 /* eslint-env node */
 module.exports = {
-  siteUrl: 'reactresume.com',
+  siteUrl: process.env.SITE_URL || 'https://joshua-lynch.github.io/Resume',
   exclude: ['/404*', '/500*'],
   transform: async (config, path) => {
     return {

@@ -1,5 +1,7 @@
 import {FC, memo, useCallback, useMemo, useState} from 'react';
 
+import {contactEmail} from '../../../data/data';
+
 interface FormData {
   name: string;
   email: string;
@@ -30,12 +32,13 @@ const ContactForm: FC = memo(() => {
   );
 
   const handleSendMessage = useCallback(
-    async (event: React.FormEvent<HTMLFormElement>) => {
+    (event: React.FormEvent<HTMLFormElement>) => {
       event.preventDefault();
-      /**
-       * This is a good starting point to wire up your form submission logic
-       * */
-      console.log('Data to send: ', data);
+      // The site is static (GitHub Pages), so the form opens the visitor's email app with the message filled in.
+      const {name, email, message} = data;
+      const subject = encodeURIComponent(`Message from ${name} via your portfolio`);
+      const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
+      window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
     },
     [data],
   );
@@ -44,7 +47,7 @@ const ContactForm: FC = memo(() => {
     'bg-neutral-700 border-0 focus:border-0 focus:outline-none focus:ring-1 focus:ring-orange-600 rounded-md placeholder:text-neutral-400 placeholder:text-sm text-neutral-200 text-sm';
 
   return (
-    <form className="grid min-h-[320px] grid-cols-1 gap-y-4" method="POST" onSubmit={handleSendMessage}>
+    <form className="grid min-h-[320px] grid-cols-1 gap-y-4" onSubmit={handleSendMessage}>
       <input className={inputClasses} name="name" onChange={onChange} placeholder="Name" required type="text" />
       <input
         autoComplete="email"
@@ -57,7 +60,7 @@ const ContactForm: FC = memo(() => {
       />
       <textarea
         className={inputClasses}
-        maxLength={250}
+        maxLength={1000}
         name="message"
         onChange={onChange}
         placeholder="Message"

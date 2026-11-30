@@ -1,5 +1,9 @@
 /* eslint-env node */
 
+// GitHub Pages serves a project repo from /<repo-name>. The deploy workflow passes that path in;
+// it is empty for a <username>.github.io repo and for local development.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
 // https://github.com/vercel/next.js/blob/master/packages/next/next-server/server/config.ts
 const nextConfig = {
   webpack: config => {
@@ -15,8 +19,9 @@ const nextConfig = {
 
     return config;
   },
-  compress: true,
-  generateEtags: true,
+  // Static export for GitHub Pages: `next build` writes the site to ./out
+  output: 'export',
+  basePath,
   pageExtensions: ['tsx', 'mdx', 'ts'],
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
@@ -24,15 +29,8 @@ const nextConfig = {
   swcMinify: true,
   trailingSlash: false,
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-      },{
-        protocol: 'https',
-        hostname: 'source.unsplash.com',
-      },
-    ],
+    // No image optimization server on a static host
+    unoptimized: true,
   },
 };
 
