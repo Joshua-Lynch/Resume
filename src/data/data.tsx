@@ -12,7 +12,6 @@ import GithubIcon from '../components/Icon/GithubIcon';
 import LinkedInIcon from '../components/Icon/LinkedInIcon';
 import {withBasePath} from '../config';
 import heroImage from '../images/header-background.webp';
-import chronoscapeRobloxImage from '../images/portfolio/chronoscape-roblox.jpg';
 import emailBadgeImage from '../images/portfolio/email-badge-pipeline.jpg';
 import chronoscapeImage from '../images/portfolio/project-chronoscape.jpg';
 import perfectLapImage from '../images/portfolio/the-perfect-lap.jpg';
@@ -181,6 +180,13 @@ export const portfolioItems: PortfolioItem[] = [
     image: emailBadgeImage,
   },
   {
+    title: 'The Perfect Lap',
+    description:
+      'My senior project. Pulls real Formula 1 qualifying telemetry with FastF1, rebuilds each circuit from the car position data, and compares the real lap with a simulated one metre by metre: sector times, speed traces, the running gap and the corners where time is won. Python backend, React web app.',
+    url: 'https://github.com/Joshua-Lynch/ThePerfectLap-SeniorProject',
+    image: perfectLapImage,
+  },
+  {
     title: 'Unwanted Software Remediation',
     description:
       'A PowerShell tool that removes an unwanted program and everything it uses to come back (scheduled tasks, Run keys, per-user files), then re-scans to prove the cleanup worked. Data-driven targets, -WhatIf dry runs, RMM-friendly exit codes and Pester tests. The version I co-developed at work went to ~200 EDR-flagged endpoints and now runs as a monthly check across 12,000+ devices.',
@@ -190,23 +196,9 @@ export const portfolioItems: PortfolioItem[] = [
   {
     title: 'Project: Chronoscape',
     description:
-      'A ~2,600-line C++ time-travel RPG built with a team, with a command parser, an event bus, and quest and NPC systems, documented with Doxygen. I later rebuilt it for Roblox in Lua (next card).',
+      "A ~2,600-line C++ time-travel RPG built with a team, with a command parser, an event bus, and quest and NPC systems, documented with Doxygen. I'm now porting it to Roblox in Lua as a retro 8-bit RPG with turn-based battles, quests, a gear shop and a final boss. The port is still in the works.",
     url: 'https://github.com/Joshua-Lynch/ProjectChronoscape',
     image: chronoscapeImage,
-  },
-  {
-    title: 'Chronoscape on Roblox',
-    description:
-      'The Roblox version of Chronoscape, rebuilt in Lua as a retro 8-bit RPG: turn-based battles with moves, items and level-ups, random encounters, NPC quests, a gear shop, character customization and a final boss, plus unlockable boss rush and speedrun modes. Plays on desktop and mobile.',
-    url: 'https://www.roblox.com/games/132750570444182/Project-Chronoscape',
-    image: chronoscapeRobloxImage,
-  },
-  {
-    title: 'The Perfect Lap',
-    description:
-      'My senior project. Pulls real Formula 1 qualifying telemetry with FastF1, rebuilds each circuit from the car position data, and compares the real lap with a simulated one metre by metre: sector times, speed traces, the running gap and the corners where time is won. Python backend, React web app.',
-    url: 'https://github.com/Joshua-Lynch/ThePerfectLap-SeniorProject',
-    image: perfectLapImage,
   },
 ];
 
